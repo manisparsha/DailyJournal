@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Journal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login/Register View -->
+        <div id="authView">
+            <header>
+                <h1>Daily Journal</h1>
+            </header>
+            
+            <main>
+                <section class="auth-section">
+                    <div class="auth-toggle">
+                        <button id="showLogin" class="active">Login</button>
+                        <button id="showRegister">Register</button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form">
+                        <h2>Login to Your Journal</h2>
+                        <div class="form-group">
+                            <label for="loginUsername">Username</label>
+                            <input type="text" id="loginUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="auth-btn">Login</button>
+                        <p class="form-message" id="loginMessage"></p>
+                    </form>
+                    
+                    <!-- Register Form -->
+                    <form id="registerForm" class="auth-form hidden">
+                        <h2>Create New Account</h2>
+                        <div class="form-group">
+                            <label for="registerUsername">Username</label>
+                            <input type="text" id="registerUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        <button type="submit" class="auth-btn">Register</button>
+                        <p class="form-message" id="registerMessage"></p>
+                    </form>
+                </section>
+            </main>
+        </div>
+        
+        <!-- Journal View -->
+        <div id="journalView" class="hidden">
+            <header>
+                <h1>Daily Journal</h1>
+                <div class="user-info">
+                    <span id="currentUser"></span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </header>
+            
+            <main>
+                <section class="entry-form">
+                    <textarea id="journalEntry" placeholder="Write your journal entry here..." rows="5"></textarea>
+                    <button id="saveEntry">Save Entry</button>
+                </section>
+                
+                <section class="entries-list">
+                    <div class="entries-header">
+                        <h2>Your Entries</h2>
+                        <button id="toggleEntries" class="toggle-btn">Show Entries</button>
+                    </div>
+                    <div id="entriesContainer" class="hidden">
+                        <!-- Entries will be displayed here -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
